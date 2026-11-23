@@ -15,8 +15,8 @@ const ENDPOINTS: Record<string, Json> = {
     based_in: 'Toronto, ON',
   },
   now: {
-    learning: ['RAG pipelines', 'Embeddings and vector databases'],
-    homelab: ['Proxmox', '19 containers in Docker Compose', 'Prometheus and Grafana'],
+    learning: ['AWS', 'RAG', 'Splunk'],
+    homelab: ['Proxmox', '19 containers in Docker Compose', 'Monitored with Nexus'],
   },
   contact: {
     email: `mailto:${address}`,
