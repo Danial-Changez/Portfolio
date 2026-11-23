@@ -2,10 +2,13 @@ import './style.css'
 
 const SCRAPER_SAFE_EMAIL_PARTS = ['dchangez', 'uoguelph.ca']
 
+const address = SCRAPER_SAFE_EMAIL_PARTS.join('@')
 document.querySelectorAll<HTMLAnchorElement>('[data-email]').forEach((link) => {
-  const address = SCRAPER_SAFE_EMAIL_PARTS.join('@')
   link.href = `mailto:${address}`
   if (link.dataset.email === 'show') link.textContent = address
+})
+document.querySelectorAll('[data-email-text]').forEach((el) => {
+  el.textContent = address
 })
 
 document.querySelector('#theme-toggle')?.addEventListener('click', () => {

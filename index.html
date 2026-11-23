@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
     />
   </head>
   <body class="bg-page leading-relaxed text-fg antialiased">
@@ -49,32 +49,41 @@
       </header>
 
       <main>
-        <section id="home" class="grid gap-7 pt-10 pb-14 sm:pt-16 sm:pb-16">
-          <p class="status">Open to Summer 2027 internships · May–Aug</p>
-          <h1
-            class="text-[clamp(2.75rem,7vw,4.75rem)] leading-none font-extrabold tracking-[-0.035em] text-heading"
-          >
-            Danial Changez
-          </h1>
-          <p
-            class="max-w-[40ch] text-[clamp(1.5rem,3vw,2rem)] leading-tight font-medium tracking-[-0.02em] text-balance text-heading"
-          >
-            I build internal tools, REST&nbsp;APIs and
-            <span class="text-accent">embedded systems</span>.
-          </p>
-          <div class="flex flex-wrap gap-2.5 text-[0.9375rem]">
-            <a data-email class="btn btn-primary">Email</a>
-            <a href="https://github.com/Danial-Changez" target="_blank" class="btn">GitHub</a>
-            <a href="https://linkedin.com/in/danial-changez" target="_blank" class="btn"
-              >LinkedIn</a
+        <section id="home" class="hero pt-10 pb-14 sm:pt-16 sm:pb-16">
+          <div class="pitch">
+            <p class="status">Open to May–August 2027 internships</p>
+            <h1
+              class="text-[clamp(2.75rem,7vw,4.75rem)] leading-none font-extrabold tracking-[-0.035em] text-heading"
             >
+              Danial Changez
+            </h1>
+            <p
+              class="max-w-[40ch] text-[clamp(1.5rem,3vw,2rem)] leading-tight font-medium tracking-[-0.02em] text-balance text-heading"
+            >
+              I build internal tools, REST&nbsp;APIs and embedded systems.
+            </p>
           </div>
+          <ul class="links" aria-label="Contact">
+            <li>
+              <a data-email><span>Email</span><span data-email-text>Send me an email</span></a>
+            </li>
+            <li>
+              <a href="https://github.com/Danial-Changez" target="_blank"
+                ><span>GitHub</span><span>Danial-Changez</span></a
+              >
+            </li>
+            <li>
+              <a href="https://linkedin.com/in/danial-changez" target="_blank"
+                ><span>LinkedIn</span><span>danial-changez</span></a
+              >
+            </li>
+          </ul>
         </section>
 
         <section id="work" class="band pb-0">
           <div class="sec-head">
             <h2>Work</h2>
-            <p class="font-mono text-[0.8125rem] text-muted">The Co-operators · Guelph, ON</p>
+            <p class="text-[0.9375rem] text-muted">The Co-operators, Guelph, ON</p>
           </div>
           <article class="role">
             <p class="when">Jun 2026 – Present</p>
@@ -133,7 +142,7 @@
               />
             </div>
             <div>
-              <p class="kind">Hardware + software · 6-person course team</p>
+              <p class="kind">Hardware and software, 6-person course team</p>
               <h3>ACL Recovery Analyzer</h3>
               <dl>
                 <dt>What</dt>
@@ -159,7 +168,7 @@
                 <a
                   href="https://github.com/Danial-Changez/ACL-Recovery-Analyzer"
                   target="_blank"
-                  class="code ext"
+                  class="code"
                   >Code</a
                 >
               </div>
@@ -203,7 +212,7 @@
                   <li class="chip">Express</li>
                   <li class="chip">Docker</li>
                 </ul>
-                <a href="https://github.com/Danial-Changez/Nexus" target="_blank" class="code ext"
+                <a href="https://github.com/Danial-Changez/Nexus" target="_blank" class="code"
                   >Code</a
                 >
               </div>
@@ -244,7 +253,7 @@
                 <a
                   href="https://github.com/Danial-Changez/Nginx-Proxy-Sync"
                   target="_blank"
-                  class="code ext"
+                  class="code"
                   >Code</a
                 >
               </div>
@@ -280,7 +289,7 @@
                   <li class="chip">Verilog</li>
                   <li class="chip">Vivado</li>
                 </ul>
-                <a href="https://github.com/Danial-Changez/Tetris" target="_blank" class="code ext"
+                <a href="https://github.com/Danial-Changez/Tetris" target="_blank" class="code"
                   >Code</a
                 >
               </div>
@@ -295,7 +304,7 @@
               data-kind="hardware"
             >
               <span class="kind">Hardware</span>
-              <h4 class="ext">Matrix Multiplier IP</h4>
+              <h4>Matrix Multiplier IP</h4>
               <p>3×3 multiplier in VHDL as an AXI4-Lite peripheral on a Zynq-7000.</p>
               <span class="chips"
                 ><span class="chip">VHDL</span><span class="chip">C</span
@@ -309,7 +318,7 @@
               data-kind="software"
             >
               <span class="kind">Software</span>
-              <h4 class="ext">UofG Schedule Exporter</h4>
+              <h4>UofG Schedule Exporter</h4>
               <p>Exports a Guelph class schedule to Google Calendar, Outlook or ICS.</p>
               <span class="chips"
                 ><span class="chip">Python</span><span class="chip">JavaScript</span></span
@@ -321,8 +330,8 @@
               class="mini"
               data-kind="hardware"
             >
-              <span class="kind">Hardware · course team</span>
-              <h4 class="ext">16-bit MIPS CPU</h4>
+              <span class="kind">Hardware, course team</span>
+              <h4>16-bit MIPS CPU</h4>
               <p>Single-cycle CPU in VHDL, built with a course team.</p>
               <span class="chips"><span class="chip">VHDL</span></span>
             </a>
