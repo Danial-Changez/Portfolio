@@ -29,6 +29,7 @@
   --muted: light-dark(#5b6660, #98a39d);
   --accent: light-dark(#047857, #34d399);
   --accent-soft: light-dark(#e3f3ec, #10261d);
+  --font-code: ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
 }
 
 :root[data-theme='light'] {
@@ -73,36 +74,83 @@
     gap: 1.75rem;
   }
 
-  .links {
-    border-top: 1px solid var(--line);
+  .console {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
   }
 
-  .links a {
-    display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    align-items: baseline;
-    padding-block: 0.875rem;
+  .console-tabs {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.375rem;
     border-bottom: 1px solid var(--line);
+    background: var(--well);
+  }
+
+  .console-tabs [role='tab'] {
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--muted);
+    font: 500 0.8125rem / 1.4 var(--font-code);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .console-tabs [role='tab']:hover {
     color: var(--heading);
   }
 
-  .links a span:first-child {
-    color: var(--muted);
-    font-size: 0.9375rem;
+  .console-tabs [role='tab'][aria-selected='true'] {
+    background: var(--surface);
+    color: var(--heading);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
   }
 
-  .links a span:last-child {
-    overflow-wrap: anywhere;
-    transition: color 150ms ease-out;
-  }
-
-  .links a:hover span:last-child {
+  .console-status {
+    padding: 0.875rem 1.25rem 0;
     color: var(--accent);
+    font: 0.8125rem var(--font-code);
+  }
+
+  /* Tall enough for the longest response (/now), so switching tabs never moves the page */
+  .console pre {
+    min-height: 18.25rem;
+    margin: 0;
+    padding: 0.5rem 1.25rem 1.25rem;
+    color: var(--fg);
+    font: 0.875rem / 1.7 var(--font-code);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .console .key {
+    color: var(--heading);
+  }
+
+  .console .str {
+    color: var(--accent);
+  }
+
+  /* Links only appear inside string values (the /contact endpoint) */
+  .console a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .console .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    vertical-align: text-bottom;
+    background: var(--accent);
   }
 
   @media (width > 48rem) {
     .hero {
-      grid-template-columns: minmax(0, 1fr) 20rem;
+      grid-template-columns: minmax(0, 1fr) 28rem;
     }
   }
 
@@ -342,6 +390,12 @@
     outline-offset: 2px;
   }
 
+  @media (width <= 30rem) {
+    .console pre {
+      min-height: 21.25rem;
+    }
+  }
+
   @media (width <= 48rem) {
     .role,
     .case {
@@ -375,8 +429,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .mini,
-    .links a span:last-child {
+    .mini {
       transition: none;
     }
   }

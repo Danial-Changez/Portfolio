@@ -63,21 +63,50 @@
               I build internal tools, REST&nbsp;APIs and embedded systems.
             </p>
           </div>
-          <ul class="links" aria-label="Contact">
-            <li>
-              <a data-email><span>Email</span><span data-email-text>Send me an email</span></a>
-            </li>
-            <li>
-              <a href="https://github.com/Danial-Changez" target="_blank"
-                ><span>GitHub</span><span>Danial-Changez</span></a
+          <section class="console" aria-label="About me, as a small REST API">
+            <div class="console-tabs" role="tablist" aria-label="Endpoints">
+              <button
+                type="button"
+                role="tab"
+                id="tab-me"
+                aria-controls="console-body"
+                aria-selected="true"
+                data-endpoint="me"
               >
-            </li>
-            <li>
-              <a href="https://linkedin.com/in/danial-changez" target="_blank"
-                ><span>LinkedIn</span><span>danial-changez</span></a
+                GET /me
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-now"
+                aria-controls="console-body"
+                aria-selected="false"
+                tabindex="-1"
+                data-endpoint="now"
               >
-            </li>
-          </ul>
+                GET /now
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-contact"
+                aria-controls="console-body"
+                aria-selected="false"
+                tabindex="-1"
+                data-endpoint="contact"
+              >
+                GET /contact
+              </button>
+            </div>
+            <p class="console-status">200 OK</p>
+            <pre id="console-body" role="tabpanel" aria-labelledby="tab-me" tabindex="0">
+{
+  "school": "University of Guelph",
+  "program": "Computer Engineering (Co-op)",
+  "graduating": "May 2028",
+  "based_in": "Toronto, ON"
+}</pre>
+          </section>
         </section>
 
         <section id="work" class="band pb-0">
@@ -344,11 +373,7 @@
       >
         <p>&copy; 2026 Danial Changez</p>
         <nav id="contact" aria-label="Contact" class="contact">
-          <a data-email="show">Email</a>
-          <a href="https://github.com/Danial-Changez" target="_blank">github.com/Danial-Changez</a>
-          <a href="https://linkedin.com/in/danial-changez" target="_blank"
-            >linkedin.com/in/Danial-Changez</a
-          >
+          <a href="#home" data-open-endpoint="contact">Contact details</a>
         </nav>
       </footer>
     </div>
