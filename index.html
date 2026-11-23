@@ -167,6 +167,50 @@
           </article>
 
           <article class="case flip" data-kind="software">
+            <div class="shot">
+              <img
+                src="/projects/nexus-overview.webp"
+                alt="Nexus overview page showing three hosts' CPU, memory and disk, and service status"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <p class="kind">Software</p>
+              <h3>Nexus</h3>
+              <dl>
+                <dt>What</dt>
+                <dd>
+                  One dashboard for my homelab's hosts, services, containers and network traffic
+                  that leads with anything that's down.
+                </dd>
+                <dt>How</dt>
+                <dd>
+                  A Svelte 5 app on an Express 5 server in TypeScript. The server proxies Glances,
+                  Pi-hole and media APIs, so their keys never reach the browser.
+                </dd>
+                <dt>Detail</dt>
+                <dd>
+                  The server checks every service every 30 seconds, so every viewer sees the same
+                  status.
+                </dd>
+              </dl>
+              <div class="foot">
+                <ul class="chips" aria-label="Skills">
+                  <li class="chip">TypeScript</li>
+                  <li class="chip">Svelte</li>
+                  <li class="chip">Express</li>
+                  <li class="chip">Docker</li>
+                </ul>
+                <a href="https://github.com/Danial-Changez/Nexus" target="_blank" class="code ext"
+                  >Code</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="case" data-kind="software">
             <div class="shot fit">
               <img
                 src="/projects/nginx-proxy-sync.svg"
@@ -207,7 +251,7 @@
             </div>
           </article>
 
-          <article class="case" data-kind="hardware">
+          <article class="case flip" data-kind="hardware">
             <div class="shot">
               <img
                 src="/projects/tetris-board.webp"
