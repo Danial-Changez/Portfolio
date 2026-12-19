@@ -9,7 +9,6 @@
   --color-heading: var(--heading);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
 }
 
 @theme {
@@ -20,16 +19,33 @@
 :root {
   color-scheme: light dark;
 
-  --page: light-dark(#fbfcfb, #0b0e0d);
-  --surface: light-dark(#fff, #121715);
-  --well: light-dark(#f1f4f2, #18201c);
-  --line: light-dark(#e2e7e4, #26302b);
-  --fg: light-dark(#27302b, #d3dbd6);
-  --heading: light-dark(#0b120e, #f5f8f6);
-  --muted: light-dark(#5b6660, #98a39d);
-  --accent: light-dark(#047857, #34d399);
-  --accent-soft: light-dark(#e3f3ec, #10261d);
+  --page: light-dark(#fcfdfd, #121519);
+  --surface: light-dark(#fff, #202227);
+  --well: light-dark(#f2f3f3, #0c0e12);
+  --line: light-dark(#0000001a, #fcffff1a);
+  --fg: light-dark(#000000b2, #ffffffb2);
+  --heading: light-dark(#000, #fff);
+  --muted: light-dark(#0000008a, #ffffff83);
+  --muted-raised: light-dark(#00000096, #ffffff9c);
+  --muted-recessed: light-dark(#00000091, #ffffff7f);
+  --accent: light-dark(#06c, #518df9);
+  --focus: light-dark(#005fc5, #5bafff);
   --font-code: ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --page: light-dark(#feffff, #000);
+    --surface: light-dark(#fff, #000);
+    --well: light-dark(#fff, #000);
+    --line: light-dark(#0000006f, #fcffff6f);
+    --fg: light-dark(#000, #fff);
+    --muted: light-dark(#000, #fff);
+    --muted-raised: light-dark(#000, #fff);
+    --muted-recessed: light-dark(#000, #fff);
+    --accent: light-dark(#000259, #d0feff);
+    --focus: light-dark(#000059, #75caff);
+  }
 }
 
 :root[data-theme='light'] {
@@ -52,6 +68,11 @@
     gap: 1.75rem;
   }
 
+  .console,
+  .mini {
+    --muted: var(--muted-raised);
+  }
+
   .console {
     overflow: hidden;
     border: 1px solid var(--line);
@@ -60,6 +81,8 @@
   }
 
   .console-tabs {
+    --muted: var(--muted-recessed);
+
     display: flex;
     gap: 0.25rem;
     padding: 0.375rem;
@@ -83,7 +106,9 @@
   .console-tabs [role='tab'][aria-selected='true'] {
     background: var(--surface);
     color: var(--heading);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 1px 2px rgb(0 0 0 / 20%);
   }
 
   .console-status {
@@ -338,7 +363,7 @@
   }
 
   :is(a, button):focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -371,6 +396,19 @@
 
     .sec-head h2 {
       font-size: 1.625rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .console-tabs [role='tab'][aria-selected='true'] {
+      forced-color-adjust: none;
+      background: SelectedItem;
+      color: SelectedItemText;
+    }
+
+    .console .caret {
+      forced-color-adjust: none;
+      background: CanvasText;
     }
   }
 
