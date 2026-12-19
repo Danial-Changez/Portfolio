@@ -36,13 +36,19 @@ function renderValue(text: string): string {
 }
 
 function renderJson(json: Json): string {
-  const lines = Object.entries(json).map(([key, value]) => {
+  const entries = Object.entries(json).map(([key, value]) => {
     const rendered = Array.isArray(value)
       ? `[\n${value.map((item) => `    ${renderValue(item)}`).join(',\n')}\n  ]`
       : renderValue(value)
     return `  <span class="key">"${key}"</span>: ${rendered}`
   })
-  return `{\n${lines.join(',\n')}\n}`
+  return `{\n${entries.join(',\n')}\n}`
+    .split('\n')
+    .map((line) => {
+      const indent = line.length - line.trimStart().length
+      return `<span class="ln" style="--indent: ${indent}">${line}</span>`
+    })
+    .join('')
 }
 
 const consoleBody = document.querySelector<HTMLElement>('#console-body')
@@ -50,7 +56,6 @@ const consoleTabs = [...document.querySelectorAll<HTMLButtonElement>('.console [
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 let typing = 0
 
-// Typing answers a click; the first render on load is instant
 function showEndpoint(tab: HTMLButtonElement, animate: boolean) {
   if (!consoleBody) return
   for (const other of consoleTabs) {
@@ -65,11 +70,11 @@ function showEndpoint(tab: HTMLButtonElement, animate: boolean) {
   if (!animate || reduceMotion.matches) return
   consoleBody.style.minHeight = `${consoleBody.getBoundingClientRect().height}px`
   consoleBody.innerHTML = '<span class="caret"></span>'
-  // A few characters per frame, never splitting a tag or an entity
   const tokens = html.match(/<[^>]+>|&#?\w+;|[\s\S]/g) ?? []
+  const step = Math.ceil(tokens.length / 18)
   let shown = 0
   typing = window.setInterval(() => {
-    shown = Math.min(tokens.length, shown + 4)
+    shown = Math.min(tokens.length, shown + step)
     const done = shown === tokens.length
     consoleBody.innerHTML =
       tokens.slice(0, shown).join('') + (done ? '' : '<span class="caret"></span>')
@@ -95,7 +100,8 @@ consoleTabs.forEach((tab, index) => {
     event.preventDefault()
     const target = consoleTabs[(step(index) + consoleTabs.length) % consoleTabs.length]
     target.focus()
-    showEndpoint(target, true)
+    target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    showEndpoint(target, false)
   })
 })
 if (consoleTabs[0]) showEndpoint(consoleTabs[0], false)
@@ -117,10 +123,25 @@ document.querySelectorAll<HTMLAnchorElement>('[data-open-endpoint]').forEach((li
   })
 })
 
-document.querySelector('#theme-toggle')?.addEventListener('click', () => {
-  const root = document.documentElement
-  const dark = root.dataset.theme
-    ? root.dataset.theme === 'dark'
-    : matchMedia('(prefers-color-scheme: dark)').matches
-  root.dataset.theme = dark ? 'light' : 'dark'
+const root = document.documentElement
+const themeToggle = document.querySelector<HTMLButtonElement>('#theme-toggle')
+const themeColors = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+const systemDark = matchMedia('(prefers-color-scheme: dark)')
+const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches)
+
+function syncTheme() {
+  themeToggle?.setAttribute('aria-pressed', String(isDark()))
+  const page = getComputedStyle(document.body).backgroundColor
+  themeColors.forEach((meta) => {
+    meta.content = page
+  })
+}
+
+syncTheme()
+systemDark.addEventListener('change', syncTheme)
+themeToggle?.addEventListener('click', () => {
+  const theme = isDark() ? 'light' : 'dark'
+  root.dataset.theme = theme
+  syncTheme()
+  localStorage.setItem('theme', theme)
 })

@@ -17,6 +17,12 @@
       property="og:description"
       content="Danial Changez builds internal tools, REST APIs and embedded systems. Open to Summer 2027 internships, May to August."
     />
+    <script>
+      const savedTheme = localStorage.getItem('theme')
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme
+      }
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,21 +34,22 @@
   <body class="bg-page leading-relaxed text-fg antialiased">
     <div class="mx-auto max-w-[70rem] px-(--space-3)">
       <header class="flex items-center justify-between py-(--space-3) text-[0.9375rem]">
-        <a href="#home" class="font-bold tracking-tight text-heading">Danial Changez</a>
+        <a href="#home" class="rounded-sm font-bold tracking-tight text-heading">Danial Changez</a>
         <div class="flex items-center gap-(--space-3)">
           <nav aria-label="Primary" class="flex gap-(--space-3) text-muted">
-            <a href="#work" class="hover:text-heading">Work</a>
-            <a href="#projects" class="hover:text-heading">Projects</a>
+            <a href="#work" class="rounded-sm hover:text-heading">Work</a>
+            <a href="#projects" class="rounded-sm hover:text-heading">Projects</a>
           </nav>
           <button
             id="theme-toggle"
             type="button"
-            aria-label="Toggle colour theme"
-            class="cursor-pointer text-muted hover:text-heading"
+            aria-label="Dark theme"
+            title="Dark theme"
+            class="-m-[0.8125rem] grid size-11 cursor-pointer place-items-center rounded-full text-muted hover:text-heading"
           >
             <svg
               viewBox="0 0 24 24"
-              class="size-[18px]"
+              class="size-[1.125rem]"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
@@ -201,6 +208,7 @@
                   href="https://github.com/Danial-Changez/ACL-Recovery-Analyzer"
                   target="_blank"
                   class="code"
+                  aria-label="Code for ACL Recovery Analyzer, opens in a new tab"
                   >Code</a
                 >
               </div>
@@ -244,7 +252,11 @@
                   <li class="chip">Express</li>
                   <li class="chip">Docker</li>
                 </ul>
-                <a href="https://github.com/Danial-Changez/Nexus" target="_blank" class="code"
+                <a
+                  href="https://github.com/Danial-Changez/Nexus"
+                  target="_blank"
+                  class="code"
+                  aria-label="Code for Nexus, opens in a new tab"
                   >Code</a
                 >
               </div>
@@ -286,6 +298,7 @@
                   href="https://github.com/Danial-Changez/Nginx-Proxy-Sync"
                   target="_blank"
                   class="code"
+                  aria-label="Code for Nginx Proxy Sync, opens in a new tab"
                   >Code</a
                 >
               </div>
@@ -321,7 +334,11 @@
                   <li class="chip">Verilog</li>
                   <li class="chip">Vivado</li>
                 </ul>
-                <a href="https://github.com/Danial-Changez/Tetris" target="_blank" class="code"
+                <a
+                  href="https://github.com/Danial-Changez/Tetris"
+                  target="_blank"
+                  class="code"
+                  aria-label="Code for FPGA Tetris, opens in a new tab"
                   >Code</a
                 >
               </div>
@@ -335,12 +352,13 @@
               class="mini"
             >
               <span class="kind">Hardware</span>
-              <h4>Matrix Multiplier IP</h4>
+              <h3>Matrix Multiplier IP</h3>
               <p>3×3 multiplier in VHDL as an AXI4-Lite peripheral on a Zynq-7000.</p>
               <span class="chips"
                 ><span class="chip">VHDL</span><span class="chip">C</span
                 ><span class="chip">Zynq</span></span
               >
+              <span class="sr-only">Opens in a new tab</span>
             </a>
             <a
               href="https://github.com/Danial-Changez/UofG_Schedule_Exporter"
@@ -348,11 +366,12 @@
               class="mini"
             >
               <span class="kind">Software</span>
-              <h4>UofG Schedule Exporter</h4>
+              <h3>UofG Schedule Exporter</h3>
               <p>Exports a Guelph class schedule to Google Calendar, Outlook or ICS.</p>
               <span class="chips"
                 ><span class="chip">Python</span><span class="chip">JavaScript</span></span
               >
+              <span class="sr-only">Opens in a new tab</span>
             </a>
             <a
               href="https://github.com/Danial-Changez/16-Bit-MIPS-CPU"
@@ -360,9 +379,10 @@
               class="mini"
             >
               <span class="kind">Hardware, course team</span>
-              <h4>16-bit MIPS CPU</h4>
-              <p>Single-cycle CPU in VHDL, built with a course team.</p>
+              <h3>16-bit MIPS CPU</h3>
+              <p>Single-cycle CPU in VHDL.</p>
               <span class="chips"><span class="chip">VHDL</span></span>
+              <span class="sr-only">Opens in a new tab</span>
             </a>
           </div>
         </section>

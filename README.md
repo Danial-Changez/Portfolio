@@ -1,7 +1,7 @@
 # Portfolio
 
-Source of [dchangez.com](https://dchangez.com), Danial Changez's one-page portfolio: intro,
-work and projects, with email, GitHub and LinkedIn links in the footer.
+Source of [dchangez.com](https://dchangez.com), Danial Changez's one-page portfolio: an intro
+with a small API console (`GET /me`, `/now`, `/contact`), then work and projects.
 
 ## Stack
 
@@ -15,11 +15,19 @@ Nothing ships as a runtime dependency; every package in `package.json` is build 
 ## Layout
 
 - `index.html`: the page markup
-- `src/main.ts`: the theme toggle and the email links,
-  which assemble the address at runtime so it never appears whole in the page source
+- `src/main.ts`: the hero console, the theme toggle and the email link
+  - The email address is assembled at runtime, so it never appears whole in the page source.
+  - A clicked tab types its response in about 300 ms. Arrow keys and the first render show it
+    at once. The box is held at the response's final height while it types, so the page below
+    moves once.
+  - The toggle saves its choice in `localStorage`. An inline script in `index.html` applies it
+    before the first paint.
 - `src/style.css`: Tailwind import, the fonts, the colour tokens (light, dark and high contrast,
-  following the system theme unless the toggle overrides it), the spacing scale
-  (`--space-1` to `--space-5`) and the page's component classes
+  following the system theme unless the toggle overrides it), the spacing scale (`--space-1` to
+  `--space-5`) and the page's component classes
+  - On touch screens, text links get extra padding cancelled by negative margins, which enlarges
+    the tap area without moving anything.
+  - Links that open a new tab end in Lucide's `arrow-up-right`, drawn as a CSS mask.
 - `public/`: files served as they are (`favicon.png`, `projects/`, `404.html`)
 - `diagrams/`: PlantUML sources for diagram images in `public/projects/`, with the service logos
   they use in `diagrams/icons/` (Simple Icons, CC0)

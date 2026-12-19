@@ -2,13 +2,10 @@
 
 @theme inline {
   --color-page: var(--page);
-  --color-surface: var(--surface);
   --color-line: var(--line);
-  --color-well: var(--well);
   --color-fg: var(--fg);
   --color-heading: var(--heading);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
 }
 
 @theme {
@@ -89,25 +86,24 @@
 
   .console-tabs {
     --muted: var(--muted-recessed);
+    --tabs-inset: 0.375rem;
 
     display: flex;
     gap: 0.25rem;
-    padding: 0.375rem;
+    padding: var(--tabs-inset) 0.75rem;
+    overflow-x: auto;
     border-bottom: 1px solid var(--line);
     background: var(--well);
+    scrollbar-width: none;
   }
 
   .console-tabs [role='tab'] {
     padding: 0.375rem 0.75rem;
-    border-radius: calc(var(--radius-card) - 0.375rem - 1px);
+    border-radius: calc(var(--radius-card) - var(--tabs-inset) - 1px);
     color: var(--muted);
     font: 500 0.8125rem / 1.4 var(--font-code);
     white-space: nowrap;
     cursor: pointer;
-  }
-
-  .console-tabs [role='tab']:hover {
-    color: var(--heading);
   }
 
   .console-tabs [role='tab'][aria-selected='true'] {
@@ -127,10 +123,17 @@
   .console pre {
     margin: 0;
     padding: var(--space-1) var(--space-3) var(--space-3);
+    border-radius: 0 0 calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px);
     color: var(--fg);
     font: 0.875rem / 1.7 var(--font-code);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  .console .ln {
+    display: block;
+    padding-inline-start: calc((var(--indent) + 2) * 1ch);
+    text-indent: calc((var(--indent) + 2) * -1ch);
   }
 
   .console .key {
@@ -143,9 +146,10 @@
 
   /* Links only appear inside string values (the /contact endpoint) */
   .console a {
+    border-radius: 0.25em;
     color: inherit;
     text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.25em;
   }
 
   .console .caret {
@@ -168,11 +172,6 @@
   }
 
   .sec-head {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    align-items: baseline;
-    justify-content: space-between;
     margin-bottom: var(--space-4);
   }
 
@@ -182,6 +181,10 @@
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.025em;
+  }
+
+  .sec-head p {
+    margin-top: var(--space-1);
   }
 
   .role {
@@ -257,6 +260,10 @@
     border-top: 1px solid var(--line);
   }
 
+  .case.flip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
   .shot {
     overflow: hidden;
     align-self: start;
@@ -294,6 +301,7 @@
     display: grid;
     grid-template-columns: 4.75rem minmax(0, 1fr);
     gap: var(--space-1) var(--space-2);
+    align-items: baseline;
     margin: var(--space-2) 0;
   }
 
@@ -327,14 +335,9 @@
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
     background: var(--surface);
-    transition: border-color 150ms ease-out;
   }
 
-  .mini:hover {
-    border-color: var(--muted);
-  }
-
-  .mini h4 {
+  .mini h3 {
     color: var(--heading);
     font-size: 1.125rem;
     font-weight: 600;
@@ -351,38 +354,112 @@
     margin-top: auto;
   }
 
-  .contact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.625rem 1.5rem;
-    font-size: 0.9375rem;
-  }
-
-  .contact a {
-    overflow-wrap: anywhere;
-    color: var(--heading);
+  .contact a,
+  .code {
+    border-radius: 0.25em;
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: underline 1px;
+    text-underline-offset: 0.25em;
   }
 
   .code {
-    color: var(--heading);
+    margin-block: -0.25em -0.375em;
+    margin-inline-start: auto;
+    padding-block: 0.25em 0.375em;
     font-size: 0.875rem;
-    font-weight: 500;
     white-space: nowrap;
   }
 
-  .contact a:hover,
-  .code:hover {
-    color: var(--accent);
+  :is(.code, .mini h3)::after {
+    content: '\2060' / '';
+    padding-inline-start: calc(1.25em + 2px);
+    background: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E")
+      0.25em center / 1em 1em no-repeat;
   }
 
-  :is(a, button):focus-visible {
+  :is(a, button, [tabindex]):focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
+  .console pre:focus-visible {
+    outline-offset: -2px;
+  }
+
+  #theme-toggle:focus-visible {
+    outline-offset: -6px;
+  }
+
+  @media (pointer: coarse) {
+    header a,
+    .contact a {
+      margin-block: -0.625rem;
+      padding-block: 0.625rem;
+    }
+
+    .contact a {
+      display: inline-block;
+    }
+
+    .console a {
+      padding-block: 0.2em;
+    }
+  }
+
+  @media (hover: hover) {
+    .console-tabs [role='tab']:hover {
+      color: var(--heading);
+    }
+
+    .mini:hover {
+      border-color: color-mix(in oklab, var(--accent) 40%, var(--line));
+    }
+
+    .mini:hover h3::after {
+      mask-position: calc(0.25em + 2px) calc(50% - 2px);
+    }
+
+    .contact a:hover,
+    .code:hover {
+      text-decoration-thickness: 3px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .console-tabs [role='tab'],
+    #theme-toggle,
+    header a {
+      transition:
+        color 150ms ease,
+        transform 110ms ease;
+    }
+
+    .console-tabs [role='tab']:active,
+    #theme-toggle:active {
+      transform: scale(0.97);
+    }
+
+    .mini {
+      transition:
+        border-color 200ms ease-out,
+        transform 110ms ease;
+    }
+
+    .mini:active {
+      transform: scale(0.99);
+    }
+
+    .mini h3::after {
+      transition: mask-position 150ms ease-out;
+    }
+  }
+
   @media (width <= 48rem) {
     .role,
-    .case {
+    .case,
+    .case.flip {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -411,6 +488,13 @@
     }
   }
 
+  @media (prefers-contrast: more) {
+    .console-tabs [role='tab'][aria-selected='true'] {
+      background: var(--heading);
+      color: var(--page);
+    }
+  }
+
   @media (forced-colors: active) {
     .console-tabs [role='tab'][aria-selected='true'] {
       forced-color-adjust: none;
@@ -422,11 +506,10 @@
       forced-color-adjust: none;
       background: CanvasText;
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .mini {
-      transition: none;
+    :is(.code, .mini h3)::after {
+      forced-color-adjust: none;
+      background: LinkText;
     }
   }
 }
