@@ -60,10 +60,11 @@ function showEndpoint(tab: HTMLButtonElement, animate: boolean) {
   consoleBody.setAttribute('aria-labelledby', tab.id)
   const html = renderJson(ENDPOINTS[tab.dataset.endpoint ?? 'me'])
   window.clearInterval(typing)
-  if (!animate || reduceMotion.matches) {
-    consoleBody.innerHTML = html
-    return
-  }
+  consoleBody.style.minHeight = ''
+  consoleBody.innerHTML = html
+  if (!animate || reduceMotion.matches) return
+  consoleBody.style.minHeight = `${consoleBody.getBoundingClientRect().height}px`
+  consoleBody.innerHTML = '<span class="caret"></span>'
   // A few characters per frame, never splitting a tag or an entity
   const tokens = html.match(/<[^>]+>|&#?\w+;|[\s\S]/g) ?? []
   let shown = 0
@@ -72,7 +73,10 @@ function showEndpoint(tab: HTMLButtonElement, animate: boolean) {
     const done = shown === tokens.length
     consoleBody.innerHTML =
       tokens.slice(0, shown).join('') + (done ? '' : '<span class="caret"></span>')
-    if (done) window.clearInterval(typing)
+    if (done) {
+      window.clearInterval(typing)
+      consoleBody.style.minHeight = ''
+    }
   }, 16)
 }
 
@@ -119,15 +123,4 @@ document.querySelector('#theme-toggle')?.addEventListener('click', () => {
     ? root.dataset.theme === 'dark'
     : matchMedia('(prefers-color-scheme: dark)').matches
   root.dataset.theme = dark ? 'light' : 'dark'
-})
-
-const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
-filters.forEach((button) => {
-  button.addEventListener('click', () => {
-    const kind = button.dataset.filter ?? 'all'
-    filters.forEach((other) => other.setAttribute('aria-pressed', String(other === button)))
-    document.querySelectorAll<HTMLElement>('[data-kind]').forEach((project) => {
-      project.hidden = kind !== 'all' && !(project.dataset.kind ?? '').split(' ').includes(kind)
-    })
-  })
 })

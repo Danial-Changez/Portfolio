@@ -44,7 +44,7 @@
   .hero {
     display: grid;
     gap: 2.5rem 4rem;
-    align-items: center;
+    align-items: start;
   }
 
   .pitch {
@@ -92,9 +92,7 @@
     font: 0.8125rem var(--font-code);
   }
 
-  /* Tall enough for the longest response (/now), so switching tabs never moves the page */
   .console pre {
-    min-height: 19.75rem;
     margin: 0;
     padding: 0.5rem 1.25rem 1.25rem;
     color: var(--fg);
@@ -203,30 +201,6 @@
   .kind {
     color: var(--muted);
     font-size: 0.875rem;
-  }
-
-  .filters {
-    display: inline-flex;
-    gap: 0.25rem;
-    padding: 0.25rem;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    background: var(--well);
-  }
-
-  .filters button {
-    padding: 0.4375rem 0.875rem;
-    border-radius: 0.5625rem;
-    color: var(--muted);
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
-  }
-
-  .filters button[aria-pressed='true'] {
-    background: var(--surface);
-    color: var(--heading);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
   }
 
   .case {
@@ -366,12 +340,6 @@
   :is(a, button):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-  }
-
-  @media (width <= 30rem) {
-    .console pre {
-      min-height: 21.25rem;
-    }
   }
 
   @media (width <= 48rem) {

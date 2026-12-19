@@ -15,7 +15,7 @@ Nothing ships as a runtime dependency; every package in `package.json` is build 
 ## Layout
 
 - `index.html`: the page markup
-- `src/main.ts`: the theme toggle, the Software / Hardware project filter, and the email links,
+- `src/main.ts`: the theme toggle and the email links,
   which assemble the address at runtime so it never appears whole in the page source
 - `src/style.css`: Tailwind import, the fonts, the light and dark colour tokens (they follow the
   system theme unless the toggle overrides it) and the page's component classes
