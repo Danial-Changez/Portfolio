@@ -26,11 +26,11 @@
     />
   </head>
   <body class="bg-page leading-relaxed text-fg antialiased">
-    <div class="mx-auto max-w-[70rem] px-5">
-      <header class="flex items-center justify-between py-6 text-[0.9375rem]">
+    <div class="mx-auto max-w-[70rem] px-(--space-3)">
+      <header class="flex items-center justify-between py-(--space-3) text-[0.9375rem]">
         <a href="#home" class="font-bold tracking-tight text-heading">Danial Changez</a>
-        <div class="flex items-center gap-6 sm:gap-7">
-          <nav aria-label="Primary" class="flex gap-6 text-muted sm:gap-7">
+        <div class="flex items-center gap-(--space-3)">
+          <nav aria-label="Primary" class="flex gap-(--space-3) text-muted">
             <a href="#work" class="hover:text-heading">Work</a>
             <a href="#projects" class="hover:text-heading">Projects</a>
           </nav>
@@ -58,7 +58,7 @@
       </header>
 
       <main>
-        <section id="home" class="hero pt-10 pb-14 sm:pt-16 sm:pb-16">
+        <section id="home" class="hero">
           <div class="pitch">
             <h1
               class="text-[clamp(2.75rem,7vw,4.75rem)] leading-none font-extrabold tracking-[-0.035em] text-heading"
@@ -117,7 +117,7 @@
           </section>
         </section>
 
-        <section id="work" class="band pb-0">
+        <section id="work" class="band">
           <div class="sec-head">
             <h2>Work</h2>
             <p class="text-[0.9375rem] text-muted">The Co-operators, Guelph, ON</p>
@@ -369,7 +369,7 @@
       </main>
 
       <footer
-        class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-9 pb-12 text-[0.9375rem] text-muted"
+        class="flex flex-wrap items-center justify-between gap-(--space-2) border-t border-line py-(--space-5) text-[0.9375rem] text-muted"
       >
         <p>&copy; 2026 Danial Changez</p>
         <nav id="contact" aria-label="Contact" class="contact">

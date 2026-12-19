@@ -18,7 +18,8 @@ Nothing ships as a runtime dependency; every package in `package.json` is build 
 - `src/main.ts`: the theme toggle and the email links,
   which assemble the address at runtime so it never appears whole in the page source
 - `src/style.css`: Tailwind import, the fonts, the colour tokens (light, dark and high contrast,
-  following the system theme unless the toggle overrides it) and the page's component classes
+  following the system theme unless the toggle overrides it), the spacing scale
+  (`--space-1` to `--space-5`) and the page's component classes
 - `public/`: files served as they are (`favicon.png`, `projects/`, `404.html`)
 - `diagrams/`: PlantUML sources for diagram images in `public/projects/`, with the service logos
   they use in `diagrams/icons/` (Simple Icons, CC0)
